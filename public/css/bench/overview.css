@@ -1,0 +1,418 @@
+/* Bob's Bench: Overview workspace. */
+/* ---------- Overview ---------- */
+.overview .tk-row .bb-open,
+.leaderboard .tk-row .lb-act {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  border-radius: 6px;
+  color: #737373;
+}
+.overview .tk-row .bb-open:hover,
+.leaderboard .tk-row .lb-act:hover {
+  background: #ffffff14;
+  color: var(--ink);
+}
+.tk-no-data {
+  gap: 18px;
+  text-align: center;
+  padding: 0 20px;
+}
+.tk-no-data .row {
+  gap: 8px;
+}
+.tk-no-data .bb-steps {
+  font-size: 13.5px;
+}
+.tk-total {
+  white-space: nowrap;
+}
+
+/* Header: the big number, a KPI strip beside it, the chart switcher right. */
+.overview .tk-stats {
+  display: flex;
+  align-items: last baseline;
+  gap: clamp(28px, 3.9vw, 64px);
+}
+.overview .tk-head {
+  flex: none;
+  min-width: 0;
+}
+.overview .ov-kpis {
+  flex: 1 1 auto;
+  gap: clamp(20px, 2.6vw, 46px);
+  overflow: hidden;
+}
+/* The values roll digit by digit (odometer): each one is a clipped line,
+   and the small units sit on the digits' baseline. */
+.overview .ov-kpis .bb-kpi > b {
+  display: flex;
+  align-items: baseline;
+  height: 1.1em;
+  overflow: hidden;
+  line-height: 1.1;
+}
+.overview .ov-kpis .bb-kpi > b > span {
+  display: block;
+  height: 1.1em;
+}
+.overview .tk-views {
+  align-self: center;
+  margin-left: auto;
+}
+.overview .ov-kpis .bb-kpi.ov-cut {
+  display: none;
+}
+@media (max-width: 580px) {
+  .overview .tk-stats {
+    align-items: stretch;
+    gap: 9px;
+  }
+  .overview .ov-kpis {
+    display: none;
+  }
+  .overview .tk-views {
+    margin-left: 0;
+  }
+}
+/* Units, signs and placeholders read softer than the digits. */
+.overview .tk-total > .u,
+.overview .ov-kpis b > .u {
+  color: var(--soft);
+}
+
+/* Empty states inside the plot: one at a time, one action. */
+.overview .tk-no-data {
+  z-index: 3;
+  pointer-events: none;
+}
+.overview .tk-no-data .empty {
+  pointer-events: auto;
+}
+
+/* With the first results: one note right under the heatmap (its top is set
+   from the heatmap's layout). */
+.overview .ov-nudge {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 24px);
+  padding: 5px 5px 5px 16px;
+  border-radius: 12px;
+  background: #ffffff07;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+  color: var(--soft);
+  white-space: nowrap;
+  animation: hint-in var(--mid) var(--ease);
+}
+.overview .ov-nudge b {
+  color: var(--ink);
+  font-weight: 520;
+}
+.overview .ov-nudge > .clip {
+  min-width: 0;
+}
+
+/* Table: one line per row, a quiet rank, numbers in columns. */
+.overview .tk-row {
+  height: 48px;
+}
+.overview .tk-name {
+  gap: 12px;
+}
+.overview .tk-row .tk-name > .clip {
+  display: block;
+  max-height: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: none;
+}
+/* The rank is the shared badge (primitives.css), as on cards and the
+   scoreboard. */
+.overview .ov-rank {
+  display: inline-flex;
+  justify-content: center;
+  flex: none;
+  min-width: 22px;
+}
+@media (max-height: 755px) and (min-width: 761px) {
+  .overview .tk-row {
+    height: 40px;
+  }
+}
+
+/* First run: the bar keeps only what works without results. */
+.overview.ov-first .app-bar :is(.bar-context, .tk-period, .shelf, .shelf-btn),
+.overview.ov-first .app-bar > .sep:has(+ .bar-context) {
+  display: none;
+}
+
+/* First run: one hero that walks through the first result. */
+.overview .ov-hero {
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vh, 72px) var(--tk-pad);
+  background: #111;
+}
+.ov-hero-in {
+  display: grid;
+  gap: clamp(26px, 4.4vh, 42px);
+  width: min(100%, 700px);
+  animation: hint-in var(--long) var(--ease);
+}
+.ov-hero-head h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.ov-hero-head p {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--soft);
+}
+.ov-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: clamp(20px, 3.4vh, 30px);
+}
+.ov-step:last-child {
+  padding-bottom: 0;
+}
+/* The rail between the marks. */
+.ov-step::before {
+  content: '';
+  position: absolute;
+  left: 12.5px;
+  top: 34px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+.ov-step:last-child::before {
+  display: none;
+}
+.ov-step[data-state='done']::before {
+  background: #ffffff3d;
+}
+.ov-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--hint);
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background var(--mid) var(--ease),
+    color var(--mid) var(--ease),
+    box-shadow var(--mid) var(--ease);
+}
+.ov-step[data-state='now'] .ov-mark {
+  color: var(--ink);
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px #ffffffa8;
+}
+.ov-step[data-state='done'] .ov-mark {
+  color: #141414;
+  background: #efefef;
+  box-shadow: 0 1px 3px #0005;
+}
+.ov-step-head {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-height: 26px;
+  padding-top: 3px;
+}
+.ov-step-head > b {
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ov-step[data-state='next'] .ov-step-head > b {
+  color: var(--text);
+}
+.ov-step-note {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--soft);
+}
+.ov-step-note b {
+  color: var(--text);
+  font-weight: 520;
+}
+.ov-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--soft);
+}
+.ov-live .bb-pulse {
+  width: 6px;
+  height: 6px;
+}
+/* The stopwatch reads the same everywhere: Geist, tabular digits. */
+.ov-clock {
+  font: 540 12.5px/1 var(--ui);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.ov-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ov-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 13px 0 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 470;
+  color: var(--text);
+  background: #ffffff07;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+.ov-chip .i {
+  flex: none;
+  color: var(--hint);
+  transition: color var(--fast) var(--ease);
+}
+@media (hover: hover) {
+  .ov-chip:hover {
+    color: var(--ink);
+    background: #ffffff10;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .ov-chip:hover .i {
+    color: var(--ink);
+  }
+}
+.ov-chip[aria-pressed='true'] {
+  color: var(--ink);
+  background: #ffffff0f;
+  box-shadow: inset 0 0 0 1px #ffffffa0;
+}
+.ov-chip[aria-pressed='true'] .i {
+  color: var(--ink);
+}
+.ov-chip.more {
+  color: var(--soft);
+  background: none;
+  box-shadow: none;
+  padding: 0 8px;
+}
+.ov-drop {
+  width: 100%;
+  min-height: clamp(108px, 17vh, 164px);
+  margin-top: 14px;
+  border-radius: 14px;
+  gap: 5px;
+  font: inherit;
+}
+.ov-drop .i {
+  margin-bottom: 6px;
+  color: var(--soft);
+  transition: transform var(--mid) var(--spring);
+}
+.ov-drop b {
+  font-size: 14.5px;
+  font-weight: 540;
+}
+.ov-drop span {
+  font-size: 12.5px;
+  color: var(--hint);
+}
+@media (hover: hover) {
+  .ov-drop:hover .i {
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+}
+@media (max-height: 755px) {
+  .ov-hero-in {
+    gap: 22px;
+  }
+  .ov-step {
+    padding-bottom: 18px;
+  }
+  .ov-chips {
+    margin-top: 10px;
+  }
+  .ov-chip {
+    height: 31px;
+  }
+  .ov-drop {
+    margin-top: 10px;
+    min-height: 96px;
+  }
+}
+
+/* ---------- Lower panel (Overview and Leaderboard) ---------- */
+/* The panel grows with its rows, so its background runs to the last one
+   instead of stopping at the fold (.grow alone caps it at the viewport). */
+.tokens .tk-root > .tk-lower {
+  flex: 1 0 auto;
+}
+/* The ring and its legend stay in view while a long table scrolls by; the
+   column rule moves to the table, which spans the panel's full height. */
+@media (min-width: 761px) {
+  .tokens .tk-root > .tk-lower > .tk-table {
+    border-right: 1px solid var(--line);
+  }
+  .tokens .tk-root > .tk-lower > .tk-analysis {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    border-left: 0;
+  }
+}
+/* Section heads on the same scale as .bb-section-head everywhere else. */
+.tokens .tk-sub > button.hit,
+.tokens .tk-sub > .lb-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.tokens .tk-sub .tk-count {
+  font-size: 13px;
+  color: var(--hint);
+  font-variant-numeric: tabular-nums;
+}

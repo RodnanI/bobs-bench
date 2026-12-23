@@ -1,0 +1,611 @@
+/* Film kit styles: stage, windows, type. Values follow the v1 film (Ply look). */
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  src: url(/fonts/geist.woff2) format('woff2');
+}
+@font-face {
+  font-family: Plex;
+  font-weight: 400;
+  src: url(/fonts/ibm-plex-mono-400.woff2) format('woff2');
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0a0a0a;
+  font-family: Geist, system-ui, sans-serif;
+  color: #f2f2f2;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.012em;
+}
+#bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+#world,
+.kscene {
+  position: absolute;
+  inset: 0;
+}
+/* Layer order: background < world (scenes) < callout lines < type < flash < fade. */
+#world {
+  z-index: 1;
+}
+#fx {
+  z-index: 3;
+}
+#text {
+  z-index: 4;
+}
+#flash {
+  z-index: 6;
+}
+#fade {
+  z-index: 7;
+}
+#fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+#text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#flash,
+#fade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#flash {
+  background: #fff;
+}
+#fade {
+  background: #000;
+}
+
+/* ---------- Windows ---------- */
+.kw,
+.kr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.kw .halo {
+  position: absolute;
+  inset: -120px -160px -60px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0));
+}
+.kw .shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 50px 140px -30px rgba(0, 0, 0, 0.95),
+    0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.kw .screen {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #131313;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+.kw .screen img {
+  position: absolute;
+  display: block;
+}
+.kw .screen img.base {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kw .screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 30%);
+  pointer-events: none;
+}
+.kw .dim {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+}
+.kw .sheen {
+  position: absolute;
+  inset: -4% 0;
+  background: linear-gradient(104deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0.045) 42%, rgba(255, 255, 255, 0.15) 49%, rgba(255, 255, 255, 0.17) 50%, rgba(255, 255, 255, 0.045) 58%, rgba(255, 255, 255, 0) 68%);
+  mix-blend-mode: plus-lighter;
+}
+.kw .pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 30px;
+  transform-origin: 3px 2px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+.kw .ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+}
+.kw .chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 48px;
+  padding: 0 18px 0 12px;
+  border-radius: 13px;
+  background: #232323;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 22px 50px -10px rgba(0, 0, 0, 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  font-size: 16px;
+  font-weight: 520;
+  color: #f2f2f2;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+.kw .chip small {
+  color: #9a9a9a;
+  font-size: 13px;
+  font-weight: 450;
+  margin-left: 2px;
+}
+.kw .chip small:empty {
+  display: none;
+}
+/* Reflection: only the lower part of the window, fading away from the floor. */
+.kr .rs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  overflow: hidden;
+  border-radius: 16px;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 32%, rgba(0, 0, 0, 0.1) 70%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 32%, rgba(0, 0, 0, 0.1) 70%, rgba(0, 0, 0, 0) 100%);
+  background: #131313;
+}
+.kr .rs img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+}
+
+/* ---------- caption (v1) ---------- */
+.cap {
+  position: absolute;
+  left: 0;
+  width: 1920px;
+  text-align: center;
+  pointer-events: none;
+}
+.cap.left {
+  left: 130px;
+  width: 620px;
+  text-align: left;
+}
+.cap .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 520;
+  color: #9a9a9a;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.cap .eyebrow i {
+  font-style: normal;
+  font-family: Plex, ui-monospace, monospace;
+  font-size: 17px;
+  color: #6f6f6f;
+  letter-spacing: 0.02em;
+}
+.cap .line {
+  display: block;
+  font-size: 62px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  color: #f2f2f2;
+  white-space: nowrap;
+}
+.cap .line.soft {
+  color: #8f8f8f;
+}
+.cap .line.small {
+  font-size: 26px;
+  letter-spacing: -0.015em;
+  font-weight: 460;
+  color: #8f8f8f;
+  margin-top: 22px;
+  line-height: 1.4;
+}
+.cap.big .line {
+  font-size: 76px;
+}
+.cap.left .line {
+  font-size: 58px;
+  white-space: normal;
+}
+.cap.left .line.small {
+  font-size: 26px;
+}
+.cap .w {
+  display: inline-block;
+  white-space: pre;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- statement ---------- */
+.k-stmt {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+  color: #f2f2f2;
+}
+.k-stmt .ln {
+  overflow: hidden;
+  padding: 0.02em 0.08em 0.12em;
+  margin: 0 -0.08em -0.1em;
+}
+.k-stmt .in {
+  display: inline-block;
+}
+.k-stmt .in.soft {
+  color: #7f7f7f;
+}
+
+/* ---------- kicker ---------- */
+.k-kick {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 520;
+  color: #9a9a9a;
+  text-transform: uppercase;
+}
+.k-kick.mono {
+  font-family: Plex, ui-monospace, monospace;
+  font-weight: 400;
+}
+
+/* ---------- feature title ---------- */
+.k-feat {
+  position: absolute;
+  transform-origin: 0 100%;
+}
+.k-feat-scrim,
+.k-pool {
+  position: absolute;
+  width: 1500px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 10, 0.93), rgba(10, 10, 10, 0.76) 45%, rgba(10, 10, 10, 0));
+}
+.k-pool {
+  background: radial-gradient(closest-side, rgba(10, 10, 10, var(--a)), rgba(10, 10, 10, calc(var(--a) * 0.8)) 50%, rgba(10, 10, 10, 0));
+}
+.k-feat .top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.k-feat .num {
+  font-family: Plex, ui-monospace, monospace;
+  font-size: 18px;
+  color: #8a8a8a;
+  letter-spacing: 0.04em;
+}
+.k-feat .rule {
+  width: 72px;
+  height: 1.5px;
+  background: rgba(242, 242, 242, 0.55);
+  transform-origin: 0 50%;
+}
+.k-feat .lab {
+  font-size: 20px;
+  font-weight: 520;
+  color: #9a9a9a;
+}
+.k-feat .ttl {
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.k-feat .ttl span {
+  display: inline-block;
+  font-weight: 620;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+.k-feat .sub {
+  margin-top: 16px;
+  font-size: 26px;
+  font-weight: 460;
+  color: #8f8f8f;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* ---------- slot machine ---------- */
+.k-slot,
+.k-odo {
+  position: absolute;
+  display: flex;
+  white-space: nowrap;
+  line-height: 1.15;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  color: #f2f2f2;
+}
+.k-slot .pre,
+.k-slot .post {
+  color: #8f8f8f;
+}
+.k-slot .pre {
+  margin-right: 0.24em;
+}
+.k-slot .post {
+  margin-left: 0.04em;
+}
+.k-slot .reel {
+  position: relative;
+  height: 1.15em;
+}
+.k-slot .win {
+  position: absolute;
+  left: -800px;
+  right: -800px;
+  top: -0.6em;
+  bottom: -0.6em;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+}
+.k-slot .cell {
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* ---------- odometer ---------- */
+.k-odo {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.k-odo .digits {
+  display: flex;
+}
+.k-odo .col {
+  position: relative;
+  height: 1.15em;
+  overflow: hidden;
+  display: inline-block;
+}
+.k-odo .strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+}
+.k-odo .strip span,
+.k-odo .probe {
+  display: block;
+  height: 1.15em;
+}
+.k-odo .sep {
+  display: inline-block;
+  overflow: hidden;
+}
+.k-odo .pre,
+.k-odo .suf {
+  color: #8f8f8f;
+}
+.k-odo .pre {
+  margin-right: 0.3em;
+}
+.k-odo .suf {
+  margin-left: 0.2em;
+}
+
+/* ---------- callout ---------- */
+.k-call {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 540;
+  letter-spacing: -0.015em;
+  color: #f2f2f2;
+}
+.k-call.pill {
+  padding: 10px 16px 11px;
+  border-radius: 12px;
+  background: rgba(18, 18, 18, 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 40px -12px rgba(0, 0, 0, 0.8);
+}
+.k-call small {
+  font-size: 17px;
+  font-weight: 450;
+  color: #9a9a9a;
+}
+
+/* ---------- logo (v1) ---------- */
+.k-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.k-logo .lockup {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.k-logo svg {
+  width: 132px;
+  height: 132px;
+  overflow: visible;
+  color: #f2f2f2;
+}
+.k-logo .word {
+  font-size: 128px;
+  font-weight: 620;
+  letter-spacing: -0.058em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.k-logo .word span {
+  display: inline-block;
+}
+.k-logo .tag {
+  margin-top: 40px;
+  font-size: 34px;
+  font-weight: 480;
+  letter-spacing: -0.02em;
+  color: #9a9a9a;
+}
+.k-logo .tag span {
+  display: inline-block;
+  white-space: pre;
+}
+.k-logo .foot {
+  margin-top: 58px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 22px;
+  color: #8a8a8a;
+  opacity: 0;
+}
+.k-logo .foot code {
+  font-family: Plex, ui-monospace, monospace;
+  font-size: 19px;
+  color: #e6e6e6;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px #ffffff1a;
+}
+.k-logo .foot .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #555;
+}
+.k-custom {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- debug ---------- */
+#kdebug {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+#kdebug pre {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  font: 15px/1.45 Plex, ui-monospace, monospace;
+  color: #9fef9f;
+  white-space: pre;
+}
+#kdebug .ktag {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 60, 60, 0.85);
+  font: 13px/1.3 Plex, ui-monospace, monospace;
+  color: #fff;
+  white-space: nowrap;
+}
+body.kinteractive {
+  width: auto;
+  height: auto;
+  overflow: hidden;
+}
+.kscrub {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: #151515;
+  color: #ddd;
+  font: 13px Plex, ui-monospace, monospace;
+  z-index: 100;
+}
+.kscrub input {
+  flex: 1;
+}

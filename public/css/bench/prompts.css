@@ -1,0 +1,308 @@
+/* Bob's Bench: Prompts workspace. */
+/* ---------- Prompts ---------- */
+.prompts .nt-item time {
+  white-space: nowrap;
+  flex: none;
+}
+.prompts .nt-item > .flex {
+  min-width: 0;
+}
+.bb-list-hint {
+  padding: 18px 13px;
+  font-size: 13px;
+  color: var(--hint);
+}
+
+/* Read mode: the prompt is text you can select; E or a double-click edits it. */
+.bb-title-read {
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.bb-body-read {
+  white-space: pre-wrap;
+  user-select: text;
+  cursor: auto;
+}
+/* One block per line. A line that starts with "- " is a list item: its
+   dash is drawn as a bullet and wrapped lines hang under its text. */
+.bb-line {
+  display: block;
+  min-height: 1lh;
+}
+.bb-li {
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+.bb-dash {
+  position: relative;
+  display: inline-block;
+  width: 1.25em;
+  text-indent: 0;
+  color: transparent;
+}
+.bb-dash::before {
+  content: '';
+  position: absolute;
+  left: 0.4em;
+  top: calc(50% - 2px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+.bb-dash::selection {
+  color: transparent;
+}
+.bb-body-read::selection,
+.bb-title-read::selection {
+  background: #ffffff2e;
+}
+.bb-body-empty {
+  color: var(--hint);
+}
+.bb-body-input,
+.bb-body-read {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  min-height: 200px;
+}
+.bb-body-input {
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  caret-color: var(--accent);
+}
+.bb-body-input:focus {
+  outline: none;
+}
+.bb-body-input::placeholder {
+  color: var(--hint);
+}
+.prompts .nt-name {
+  border: 0;
+}
+.prompts .nt-name[hidden],
+.prompts .nt-body[hidden] {
+  display: none;
+}
+
+/* Meta chips; in edit mode the same row is the edit bar and stays in view. */
+.bb-prompt-meta {
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 38px;
+  margin: -0.45em 0 1.1em;
+}
+.bb-editing .bb-prompt-meta {
+  position: sticky;
+  top: 12px;
+  z-index: 3;
+}
+.bb-editbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 20px);
+  min-height: 40px;
+  margin-inline: -10px;
+  padding: 0 5px 0 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--soft);
+  background: #232323f2;
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 8px 24px -10px #000c;
+  backdrop-filter: blur(10px);
+}
+.bb-editbar > .i {
+  flex: none;
+  color: var(--ink);
+}
+.bb-editbar-note {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+.bb-editbar-note b {
+  flex: none;
+  font-weight: 560;
+  color: var(--ink);
+}
+.bb-editbar-note .clip {
+  min-width: 0;
+}
+.bb-editbar .btn {
+  flex: none;
+}
+
+/* Scoreboard: the best three models, the count, the average. */
+.bb-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  margin: -0.2em 0 1.9em;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.bb-board[hidden] {
+  display: none;
+}
+.bb-board-pill {
+  height: 30px;
+  max-width: 230px;
+  gap: 8px;
+  padding: 0 11px 0 4px;
+  border-radius: var(--bb-pill-r);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* The shared rank badge (primitives.css), inside the pill. */
+.bb-board-pill .bb-rank {
+  min-width: 22px;
+}
+.bb-board-pill b {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .bb-board-pill:hover {
+    color: var(--ink);
+    background: #ffffff10;
+    box-shadow: inset 0 0 0 1px #ffffff2a;
+  }
+}
+.bb-board-sum {
+  color: var(--soft);
+  white-space: nowrap;
+}
+/* A little more room before the summary, kept on the pill so a summary that
+   wraps to its own line still starts flush left. */
+.bb-board-pill:has(+ .bb-board-sum) {
+  margin-right: 8px;
+}
+.bb-board-sum b {
+  font-weight: 560;
+  color: var(--text);
+}
+
+/* Results */
+.bb-prompt-results {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.bb-prompt-results:empty {
+  display: none;
+}
+.bb-results-head {
+  margin-bottom: 18px;
+}
+.prompts .bb-grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 26px 22px;
+}
+.bb-first-result {
+  width: 100%;
+  gap: 14px;
+  padding: 30px 20px;
+  white-space: normal;
+}
+.bb-first-sub {
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.bb-steps {
+  display: flex;
+  gap: clamp(12px, 3vw, 34px);
+  flex-wrap: wrap;
+  justify-content: center;
+  color: var(--text);
+  font-size: 14px;
+}
+.bb-steps > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.bb-steps i {
+  font-style: normal;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #ffffff14;
+  color: var(--ink);
+}
+.bb-steps .done i {
+  color: #141414;
+  background: #f0f0f0;
+}
+.bb-steps .done .tnum {
+  color: var(--soft);
+}
+.bb-prompt-empty {
+  display: grid;
+  place-items: center;
+  min-height: 70%;
+}
+.bb-dialog-intro {
+  font-size: 13px !important;
+  margin-bottom: 14px;
+}
+.bb-revisions {
+  display: grid;
+  gap: 6px;
+}
+.bb-revision {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+.bb-revision summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 13.5px;
+}
+.bb-revision summary::-webkit-details-marker {
+  display: none;
+}
+.bb-revision-body {
+  white-space: pre-wrap;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text);
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--faint);
+}
+.bb-revision-actions {
+  padding-bottom: 10px;
+  gap: 4px;
+}
+@media (max-width: 1060px) {
+  .bb-editbar-note .clip {
+    display: none;
+  }
+}

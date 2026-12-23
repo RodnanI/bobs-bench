@@ -1,0 +1,529 @@
+/* Bob's Bench: Models workspace, the release blocks it shares with the
+   Leaderboard's release sheet, and the catalog's loading line. */
+/* ---------- Models ---------- */
+.models .nt-main {
+  background: #151515;
+}
+.mo-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(30px, 6vh, 74px) clamp(22px, 4vw, 64px) 120px;
+}
+.mo-facts {
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+.mo-name {
+  font: 590 clamp(31px, 3vw, 43px) / 1.19 var(--ui);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.mo-links {
+  gap: 2px;
+  margin-left: -9px;
+  min-height: 29px;
+}
+.mo-links a.btn:hover,
+.mo-sheet .modal-foot a.btn:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+/* Source links: the label, then an arrow pointing out of the page. */
+a.mo-src {
+  gap: 4px;
+  color: var(--text);
+}
+.mo-src .i-arrow {
+  rotate: -45deg;
+  color: var(--hint);
+  transition:
+    color var(--fast) var(--ease),
+    translate var(--fast) var(--ease);
+}
+.mo-src:hover .i-arrow,
+.mo-src:focus-visible .i-arrow {
+  color: var(--ink);
+  translate: 1px -1px;
+}
+
+/* ---------- KPI cells: label, value, caption ---------- */
+/* The value's type comes from .bb-kpi (primitives.css), as everywhere. */
+.mo-stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px 18px 15px;
+  background: #151515;
+  min-width: 0;
+}
+.mo-stat > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mo-stat > b {
+  display: flex;
+  align-items: baseline;
+  min-height: 1.2em;
+  line-height: 1.2;
+}
+.mo-stat > small {
+  font-size: 12px;
+  color: var(--hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mo-stat.is-none > b {
+  color: #5c5c5c;
+}
+/* Rolling digits inside a cell (odometer from charts.js). Units roll along
+   in their smaller size, on the digits' baseline. */
+.mo-odo {
+  display: inline-flex;
+  align-items: baseline;
+  height: 1.2em;
+  overflow: hidden;
+}
+.mo-odo > span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+.mo-odo .tk-odo i {
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+/* Your bench: one strip of four. */
+.mo-yours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 30px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ---------- Public scores: Artificial Analysis and Arena side by side ---------- */
+.mo-public {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mo-public.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #151515;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mo-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.mo-card-head h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.mo-card-head span {
+  font-size: 12px;
+  color: var(--hint);
+  white-space: nowrap;
+}
+.mo-cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.mo-public.one .mo-cells {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mo-card-foot {
+  padding: 11px 18px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--hint);
+  text-wrap: pretty;
+}
+.mo-card-foot .num {
+  color: var(--soft);
+}
+.mo-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.mo-stat > b.mo-skel-value {
+  width: 76px;
+  height: 22px;
+  min-height: 0;
+  margin: 5px 0 3px;
+  border-radius: 6px;
+}
+.mo-public.is-loading .mo-stat > .bb-skel.line {
+  margin: 3px 0;
+}
+
+/* ---------- Sections ---------- */
+.mo-catalog,
+.mo-section {
+  margin-top: 46px;
+}
+.mo-section .bb-section-head {
+  margin-bottom: 12px;
+}
+.mo-section .bb-section-head .count {
+  margin-left: -2px;
+}
+.mo-results .bb-grid {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+button.mo-ghost {
+  width: 100%;
+  min-height: 136px;
+  gap: 6px;
+}
+.mo-ghost .i {
+  color: var(--soft);
+  margin-bottom: 2px;
+}
+.mo-ghost span {
+  font-size: 12.5px;
+}
+
+/* Reasoning levels */
+.mo-table {
+  font-size: 13px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.mo-tr {
+  display: grid;
+  grid-template-columns: 112px minmax(130px, 1.6fr) repeat(3, minmax(72px, 0.8fr));
+  gap: 16px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid var(--faint);
+}
+.mo-table.has-yours .mo-tr {
+  grid-template-columns: 112px minmax(130px, 1.5fr) repeat(3, minmax(70px, 0.8fr)) minmax(80px, 0.7fr);
+}
+.mo-th {
+  min-height: 34px;
+  border-top: 0;
+  font-size: 12px;
+  color: #979797;
+}
+.mo-tr > :nth-child(n + 3) {
+  text-align: right;
+}
+.mo-tr small {
+  color: var(--hint);
+}
+.mo-level {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mo-bar {
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) 40px;
+  gap: 10px;
+  align-items: center;
+}
+.mo-bar i,
+.mo-cap i,
+.lb-metric i {
+  height: 5px;
+  border-radius: 1.5px;
+  background: #ffffff0b;
+  display: block;
+}
+.mo-bar u,
+.mo-cap u,
+.lb-metric u {
+  display: block;
+  height: 100%;
+  border-radius: 1.5px;
+  background: #d9d9d9;
+  transform-origin: 0 50%;
+}
+.mo-bar b {
+  text-align: right;
+  font-weight: 520;
+  color: var(--ink);
+}
+
+/* Capabilities: two calm columns. */
+.mo-caps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+.mo-cap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(40px, 1fr) 40px;
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  border-top: 1px solid var(--faint);
+  font-size: 13px;
+  color: var(--text);
+}
+.mo-cap b {
+  text-align: right;
+  font-weight: 520;
+  color: var(--ink);
+}
+
+/* Arena history */
+.mo-history {
+  height: 220px;
+  position: relative;
+}
+.mo-history canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mo-history-note {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.mo-section .segment button {
+  font-size: 12.5px;
+  height: 26px;
+}
+
+/* Messages in place of catalog data */
+.mo-unlinked {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #ffffff06;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.mo-unlinked > .i {
+  color: var(--ink);
+}
+.mo-unlinked > span {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Notes and credit */
+.mo-notes {
+  font-size: 14px;
+  width: 100%;
+}
+.mo-saved {
+  font-size: 12px;
+  color: var(--hint);
+}
+.mo-credit {
+  margin-top: 30px;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.mo-credit a,
+.lb-credit a {
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: #ffffff30;
+}
+.mo-credit a:hover,
+.lb-credit a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Empty states ---------- */
+.mo-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+.mo-sync {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.mo-list-hint {
+  padding: 14px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--hint);
+}
+button.mo-textlink {
+  display: inline;
+  padding: 2px 0;
+  font-size: inherit;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #ffffff40;
+}
+button.mo-textlink:hover {
+  color: var(--ink);
+  text-decoration-color: #ffffffa0;
+}
+/* The check-for-new-models icon turns while a check runs. */
+.is-busy > .i-reset {
+  animation: bb-turn calc(1100ms * var(--pace)) linear infinite reverse;
+}
+
+/* ---------- Catalog loading steps ---------- */
+.mo-steps {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  background: #ffffff05;
+  box-shadow: inset 0 0 0 1px var(--faint);
+}
+.mo-step {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--soft);
+  text-align: left;
+}
+.mo-step b {
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--text);
+}
+.mo-step .bb-spin {
+  width: 11px;
+  height: 11px;
+  margin-left: 1px;
+  color: var(--soft);
+}
+.mo-step[data-state='done'] .i,
+.mo-step[data-state='partial'] .i {
+  color: var(--ink);
+}
+.mo-step[data-state='done'] .num,
+.mo-step[data-state='partial'] .num {
+  color: var(--text);
+}
+.mo-steps.inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  width: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.mo-steps.inline .mo-step {
+  display: inline-flex;
+  height: auto;
+  padding: 0;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.mo-steps.inline .mo-step b {
+  font-size: inherit;
+  font-weight: 500;
+}
+.mo-dot {
+  color: var(--hint);
+}
+
+/* ---------- Release sheet ---------- */
+.mo-sheet .modal-body {
+  padding-bottom: 26px;
+}
+.mo-sheet .mo-facts {
+  margin: -6px 0 18px;
+}
+.mo-sheet .mo-section {
+  margin-top: 30px;
+}
+.mo-sheet .modal-foot {
+  gap: 6px;
+}
+.mo-sheet .mo-card,
+.mo-sheet .mo-stat {
+  background: transparent;
+}
+.mo-sheet .mo-cells {
+  background: var(--line);
+}
+.mo-sheet .mo-cells .mo-stat {
+  background: var(--panel);
+}
+
+@media (max-width: 1100px) {
+  .mo-public:not(.one) .mo-stat {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .mo-yours,
+  .mo-public.one .mo-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mo-public {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mo-caps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .mo-tr,
+  .mo-table.has-yours .mo-tr {
+    grid-template-columns: 80px minmax(90px, 1fr) 70px 70px;
+  }
+  .mo-tr > :nth-child(n + 5) {
+    display: none;
+  }
+  .mo-cap {
+    grid-template-columns: 120px minmax(28px, 1fr) 42px;
+  }
+}

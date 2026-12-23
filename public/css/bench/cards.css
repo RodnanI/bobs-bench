@@ -1,0 +1,191 @@
+/* Bob's Bench: Result cards. */
+/* ---------- Result cards ---------- */
+.bb-grid {
+  --gap: clamp(17px, 1.9vw, 30px);
+  grid-template-columns: repeat(auto-fill, minmax(clamp(190px, 15vw, 262px), 1fr));
+  gap: calc(var(--gap) + 4px) var(--gap);
+}
+.bb-card {
+  cursor: pointer;
+}
+.bb-card .fl-art {
+  background: #1b1b1b;
+}
+.bb-card .fl-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+  pointer-events: none;
+}
+.bb-card .fl-art > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Calm hover: the picture lifts a little instead of a plate behind the card. */
+.fl-grid .bb-card::before {
+  display: none;
+}
+.fl-grid .bb-card .fl-art,
+.fl-grid .bb-card :is(.fl-fav, .fl-more) {
+  transition:
+    transform var(--mid) var(--ease),
+    box-shadow var(--mid) var(--ease),
+    opacity var(--fast) var(--ease),
+    background var(--fast) var(--ease);
+}
+@media (hover: hover) {
+  .fl-grid .bb-card:hover .fl-art {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 28px -16px #000,
+      0 3px 8px -3px #0007;
+  }
+  .fl-grid .bb-card:hover :is(.fl-fav, .fl-more) {
+    transform: translateY(-2px);
+  }
+}
+.fl-grid .bb-card:active .fl-art {
+  transform: translateY(0);
+  transition-duration: var(--fast);
+}
+
+/* Name, a small star when it is a favourite, the score on the right. */
+.bb-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.bb-card .fl-name {
+  font-weight: 500;
+  min-width: 0;
+}
+.bb-star {
+  display: inline-flex;
+  flex: none;
+  color: var(--soft);
+}
+.bb-star .i {
+  fill: currentColor;
+}
+.bb-score {
+  font-variant-numeric: tabular-nums;
+  font-size: 13.5px !important;
+  color: var(--ink) !important;
+  font-weight: 560;
+}
+.bb-score.unrated {
+  color: var(--hint) !important;
+  font-weight: 450;
+  font-size: 12.5px !important;
+}
+.bb-card-sub {
+  grid-column: 1/-1;
+  margin-top: -8px;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+
+/* The favourite button only shows on hover; the star by the name says the rest. */
+.bb-card .fl-fav {
+  right: 41px;
+}
+.fl-grid .bb-card .fl-fav.starred {
+  opacity: 0;
+}
+.fl-grid .bb-card:is(:hover, :focus-within) .fl-fav {
+  opacity: 1;
+}
+.bb-card .fl-fav.starred .i-star {
+  fill: currentColor;
+  color: #f3f3f3;
+}
+.bb-card.bb-failed .fl-art > :is(img, .bb-live, video) {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+/* Rank and outcome sit on the picture. The rank is the shared badge
+   (primitives.css), on glass here; the first place stays solid. */
+.fl-art > .bb-rank,
+.bb-status {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.fl-art > .bb-rank {
+  left: 9px;
+  top: 9px;
+}
+.fl-art > .bb-rank:not(.first) {
+  color: #ececec;
+  background: #101010b8;
+  box-shadow:
+    inset 0 0 0 1px #ffffff1c,
+    0 2px 8px #0005;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.bb-status {
+  right: 9px;
+  bottom: 9px;
+}
+/* A rendered thumbnail fades in over the live preview it replaces. */
+.fl-art > .bb-thumb-in {
+  opacity: 0;
+}
+
+.bb-shimmer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(100deg, #1a1a1a 30%, #232323 50%, #1a1a1a 70%) 0 0 / 260% 100%;
+  animation: bb-shimmer calc(1500ms * var(--pace)) linear infinite;
+  color: var(--hint);
+  font-size: 12px;
+}
+@keyframes bb-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+.bb-live {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff1;
+  pointer-events: none;
+}
+/* Until its page has drawn, a live preview shimmers like a skeleton. */
+.bb-live:not(:has(> iframe.ready)) {
+  background: linear-gradient(100deg, #1a1a1a 30%, #232323 50%, #1a1a1a 70%) 0 0 / 260% 100%;
+  animation: bb-shimmer calc(1500ms * var(--pace)) linear infinite;
+}
+.bb-live iframe {
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 0.2));
+  background: white;
+  opacity: 0;
+  transition: opacity var(--mid) var(--ease);
+}
+/* The page shows once it has loaded, so a card never flashes white. */
+.bb-live iframe.ready {
+  opacity: 1;
+}
+.fl-paper span {
+  max-width: 85%;
+}

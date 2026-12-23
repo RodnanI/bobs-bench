@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balls in a spinning heptagon</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; color: #e8ecf4; font-family: ui-sans-serif, system-ui, sans-serif; }
+  canvas { display: block; }
+  .hud { position: fixed; left: 28px; top: 24px; font-size: 13px; line-height: 1.6; letter-spacing: .02em; color: #9aa3b5; pointer-events: none; }
+  .hud b { display: block; color: #f2f5fa; font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 4px; }
+  .hud span { font-variant-numeric: tabular-nums; color: #cfd6e4; }
+  .legend { position: fixed; right: 28px; bottom: 24px; font-size: 12px; color: #6f788a; letter-spacing: .04em; text-transform: uppercase; }
+  @media (max-width: 600px) { .hud { left: 18px; top: 16px; font-size: 12px } .hud b { font-size: 15px } .legend { display: none } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><b>Heptagon</b>20 balls · gravity <span>9.81</span> · restitution <span>0.82</span><br>spin <span id="spin">0.0</span> rad/s · collisions <span id="hits">0</span></div>
+<div class="legend">Drag to fling · Space to reset</div>
+<script>
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d')
+let W, H, dpr
+function size() {
+  dpr = Math.min(2, devicePixelRatio || 1)
+  W = innerWidth; H = innerHeight
+  canvas.width = W * dpr; canvas.height = H * dpr
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px'
+}
+size()
+// Resizing clears the canvas, so repaint straight away instead of waiting a frame.
+addEventListener('resize', () => { size(); draw() })
+
+const N = 20, R = 0.064, E = 0.82, MU = 0.03, SPIN = 0.0062
+let seed = 7
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const balls = []
+function reset() {
+  balls.length = 0
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * Math.PI * 2, d = rnd() * 0.05
+    balls.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, vx: (rnd() - 0.5) * 0.024, vy: -rnd() * 0.012, s: rnd() * 6, w: 0, n: i + 1, h: (i * 18 + 200) % 360, trail: [] })
+  }
+}
+reset()
+addEventListener('keydown', e => { if (e.code === 'Space') reset() })
+
+let angle = 0, hits = 0
+function wallsAt(a) {
+  const pts = []
+  for (let i = 0; i < 7; i++) pts.push([Math.cos(a + i * Math.PI * 2 / 7), Math.sin(a + i * Math.PI * 2 / 7)])
+  return pts
+}
+function step() {
+  angle += SPIN
+  for (const b of balls) {
+    b.vy += 0.00052; b.x += b.vx; b.y += b.vy; b.s += b.w; b.w *= 0.995
+  }
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const p = balls[i], q = balls[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1e-6
+    if (d < 2 * R) {
+      const nx = dx / d, ny = dy / d, o = (2 * R - d) / 2
+      p.x -= nx * o; p.y -= ny * o; q.x += nx * o; q.y += ny * o
+      const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny
+      if (rv < 0) { const m = -(1 + E) * rv / 2; p.vx -= m * nx; p.vy -= m * ny; q.vx += m * nx; q.vy += m * ny; if (rv < -0.004) hits++ }
+    }
+  }
+  const pts = wallsAt(angle)
+  for (const b of balls) for (let e = 0; e < 7; e++) {
+    const [x1, y1] = pts[e], [x2, y2] = pts[(e + 1) % 7]
+    let nx = -(x1 + x2) / 2, ny = -(y1 + y2) / 2
+    const L = Math.hypot(nx, ny); nx /= L; ny /= L
+    const dist = (b.x - x1) * nx + (b.y - y1) * ny
+    if (dist < R) {
+      b.x += (R - dist) * nx; b.y += (R - dist) * ny
+      const wx = -SPIN * b.y, wy = SPIN * b.x
+      const rvx = b.vx - wx, rvy = b.vy - wy, vn = rvx * nx + rvy * ny
+      if (vn < 0) {
+        const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty
+        b.vx = wx - vn * E * nx + vt * (1 - MU) * tx
+        b.vy = wy - vn * E * ny + vt * (1 - MU) * ty
+        b.w = vt * 4
+        if (vn < -0.004) hits++
+      }
+    }
+  }
+  for (const b of balls) { b.trail.push([b.x, b.y]); if (b.trail.length > 9) b.trail.shift() }
+}
+
+function draw() {
+  const S = Math.min(W, H) * 0.4, cx = W / 2, cy = H / 2 + (W < 600 ? 20 : 0)
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  const bg = ctx.createRadialGradient(cx, cy * 0.8, 0, cx, cy, Math.max(W, H) * 0.75)
+  bg.addColorStop(0, '#141826'); bg.addColorStop(1, '#05060a')
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H)
+  // walls
+  const pts = wallsAt(angle)
+  ctx.save()
+  ctx.shadowColor = 'rgba(140,170,255,.55)'; ctx.shadowBlur = 24
+  ctx.strokeStyle = '#dfe7ff'; ctx.lineWidth = Math.max(2, S * 0.012); ctx.lineJoin = 'round'
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(cx + x * S, cy + y * S) : ctx.moveTo(cx + x * S, cy + y * S)); ctx.closePath(); ctx.stroke()
+  ctx.restore()
+  // trails
+  for (const b of balls) {
+    ctx.beginPath(); b.trail.forEach(([x, y], i) => i ? ctx.lineTo(cx + x * S, cy + y * S) : ctx.moveTo(cx + x * S, cy + y * S))
+    ctx.strokeStyle = `hsla(${b.h},90%,65%,.18)`; ctx.lineWidth = R * S * 0.9; ctx.lineCap = 'round'; ctx.stroke()
+  }
+  // balls
+  for (const b of balls) {
+    const px = cx + b.x * S, py = cy + b.y * S, r = R * S
+    const g = ctx.createRadialGradient(px - r * 0.35, py - r * 0.4, r * 0.1, px, py, r)
+    g.addColorStop(0, `hsl(${b.h},95%,78%)`); g.addColorStop(0.7, `hsl(${b.h},75%,55%)`); g.addColorStop(1, `hsl(${b.h},70%,38%)`)
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill()
+    ctx.save(); ctx.translate(px, py); ctx.rotate(b.s)
+    ctx.fillStyle = 'rgba(8,10,16,.82)'; ctx.font = `700 ${Math.round(r * 0.95)}px ui-sans-serif, system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.fillText(b.n, 0, r * 0.04); ctx.restore()
+  }
+  document.getElementById('spin').textContent = (SPIN * 60).toFixed(2)
+  document.getElementById('hits').textContent = hits
+}
+function frame() {
+  step()
+  draw()
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+/* Bob's Bench: shared primitives. Small, reusable pieces every workspace uses
+   the same way. Only Ply tokens; monochrome; motion follows --pace and stops
+   under [data-still=true] (see ply.css). */
+
+/* Numbers that line up. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+:where(h1, h2, h3, .bb-title) {
+  text-wrap: balance;
+}
+:where(p, .bb-copy) {
+  text-wrap: pretty;
+}
+
+/* Section header: title, count, actions on the right. */
+.bb-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+.bb-section-head > h2,
+.bb-section-head > b {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.bb-section-head > .count {
+  color: var(--hint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.bb-section-head > .grow {
+  flex: 1;
+}
+
+/* KPI tiles, one scale everywhere (Overview strip, Models, the viewer):
+   label 13px soft, value 24px/540 with tabular digits, units and currency
+   signs small and soft ("9.5/10", "$25.31", "4m 12s"). */
+.bb-kpis {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(22px, 3vw, 46px);
+  min-width: 0;
+}
+.bb-kpi {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.bb-kpi > span {
+  font-size: 13px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.bb-kpi > b {
+  font-size: 24px;
+  font-weight: 540;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bb-kpi > b small,
+.bb-kpi > b .u {
+  font-size: 0.62em;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  color: var(--soft);
+  margin-left: 1px;
+}
+.bb-kpi > b .pre {
+  font-size: 0.7em;
+  margin: 0 1px 0 0;
+}
+.bb-kpi > b .of {
+  margin-left: 3px;
+}
+
+/* One radius for every pill-shaped label: meta chips, scoreboard pills,
+   rank badges, tags and scores on outputs. */
+:root {
+  --bb-pill-r: 7px;
+}
+
+/* Rank: one badge everywhere (cards, the scoreboard, tables). The first
+   place is solid. */
+.bb-rank {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--bb-pill-r);
+  font: 600 11.5px/1 var(--ui);
+  font-style: normal;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #ffffff10;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+.bb-rank.first {
+  color: #141414;
+  background: #f0f0f0;
+  box-shadow: 0 1px 3px #0005;
+}
+
+/* Instrument readout: "1440 × 900 · 73 %". */
+.bb-readout {
+  font: 400 11.5px/1.3 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--hint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pills: flags, states, small labels. */
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--bb-pill-r);
+  font-size: 11.5px;
+  font-weight: 520;
+  line-height: 1;
+  color: var(--text);
+  background: #ffffff0b;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bb-pill .i {
+  width: 13px;
+  height: 13px;
+}
+.bb-pill.solid {
+  color: #141414;
+  background: #f0f0f0;
+  box-shadow: 0 1px 3px #0004;
+}
+.bb-pill.glass {
+  color: #ececec;
+  background: #101010b8;
+  box-shadow: inset 0 0 0 1px #ffffff1c, 0 2px 8px #0005;
+  backdrop-filter: blur(10px);
+}
+
+/* Skeletons that match the final layout. */
+.bb-skel {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #1b1b1b 30%, #262626 50%, #1b1b1b 70%) 0 0 / 260% 100%;
+  animation: bb-shimmer calc(1500ms * var(--pace)) linear infinite;
+}
+.bb-skel.line {
+  height: 11px;
+}
+.bb-skel.text {
+  height: 14px;
+}
+.bb-skel.block {
+  height: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+}
+
+/* Ghost: a dashed placeholder that invites the next action. */
+.bb-ghost {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 120px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px dashed #ffffff2b;
+  color: var(--hint);
+  font-size: 13px;
+  text-align: center;
+  transition:
+    border-color var(--fast),
+    color var(--fast),
+    background var(--fast);
+}
+.bb-ghost b {
+  color: var(--text);
+  font-weight: 540;
+}
+@media (hover: hover) {
+  button.bb-ghost:hover,
+  .bb-ghost.live:hover {
+    border-color: #ffffff52;
+    color: var(--text);
+    background: #ffffff05;
+  }
+}
+
+/* Field errors sit under their field. */
+.bb-field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.bb-field-error .i {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px #ffffffa0 !important;
+}
+.bb-shake {
+  animation: bb-shake calc(340ms * var(--pace)) var(--inout);
+}
+@keyframes bb-shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* One light sweep across something new or best. Add .bb-sheen once; it runs
+   on ::after and removes nothing, so re-adding the class replays it. */
+.bb-sheen {
+  position: relative;
+  isolation: isolate;
+}
+.bb-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff2e 50%, transparent 65%) 0 0 / 250% 100% no-repeat;
+  animation: bb-sheen calc(900ms * var(--pace)) var(--inout) 1 both;
+  mix-blend-mode: screen;
+}
+@keyframes bb-sheen {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+/* A ring that marks the thing that just arrived, then fades. */
+.bb-arrived {
+  animation: bb-arrived calc(1400ms * var(--pace)) var(--ease) 1 both;
+}
+@keyframes bb-arrived {
+  0% {
+    box-shadow: 0 0 0 0 #ffffff00, 0 0 0 1px #ffffffb0;
+  }
+  35% {
+    box-shadow: 0 0 0 6px #ffffff14, 0 0 0 1px #ffffffc0;
+  }
+  100% {
+    box-shadow: 0 0 0 10px #ffffff00, 0 0 0 1px #ffffff00;
+  }
+}
+
+/* Scrolling lists fade out at an edge with more beyond it, instead of
+   cutting a row in half: the palette, Settings, shortcuts and pickers. The
+   fade follows the scroll position (a scroll-driven animation), so a list
+   that fits shows no fade at all. */
+@property --fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes bb-edge-fade {
+  0% {
+    --fade-top: 0px;
+    --fade-bottom: 30px;
+  }
+  8% {
+    --fade-top: 30px;
+  }
+  92% {
+    --fade-bottom: 30px;
+  }
+  100% {
+    --fade-top: 30px;
+    --fade-bottom: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .commands .results,
+  .settings .modal-body,
+  .shortcuts .modal-body,
+  .bb-pick-list {
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    animation: bb-edge-fade linear both;
+    animation-timeline: scroll(self block);
+  }
+  /* It tracks the scroll, so it stays on when motion is off. */
+  :root[data-still='true'] :is(.commands .results, .settings .modal-body, .shortcuts .modal-body, .bb-pick-list) {
+    animation-duration: auto !important;
+  }
+}

@@ -1,0 +1,263 @@
+/* Bob's Bench: Leaderboard workspace. */
+/* ---------- Leaderboard ---------- */
+.leaderboard .tk-listhead,
+.leaderboard .tk-row {
+  grid-template-columns: minmax(150px, 2fr) minmax(70px, 0.8fr) minmax(110px, 1.25fr) minmax(64px, 0.7fr) minmax(60px, 0.65fr) 24px;
+}
+.leaderboard .tk-listhead > :nth-child(-n + 3),
+.leaderboard .tk-row > :nth-child(-n + 3) {
+  justify-self: start;
+  text-align: left;
+}
+.leaderboard .tk-listhead button {
+  white-space: nowrap;
+}
+.leaderboard .tk-row {
+  font-variant-numeric: tabular-nums;
+}
+.lb-name {
+  min-width: 0;
+  gap: 1px;
+  line-height: 1.25;
+}
+.lb-name small {
+  font-size: 11.5px;
+  color: #858585;
+  font-weight: 430;
+}
+.lb-date {
+  color: #9a9a9a;
+}
+.lb-none,
+.leaderboard .tk-row b.lb-none {
+  color: #5c5c5c;
+  font-weight: 440;
+}
+.lb-metric {
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.lb-metric b {
+  min-width: 44px;
+  text-align: right;
+}
+.lb-leader {
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-title {
+  cursor: default;
+  color: #f0f0f0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 555;
+  padding: 0 7px;
+  margin-left: -7px;
+}
+.lb-title:hover {
+  background: none !important;
+}
+.lb-credit {
+  font-size: 12px;
+  padding: 0 0 18px;
+  margin-top: auto;
+}
+.lb-sync .bb-spin {
+  margin-right: 1px;
+}
+.lb-sync.has-issues > .i-alert {
+  color: var(--ink);
+}
+
+/* The one row that stands for every model without scores in these columns. */
+.leaderboard .tk-row.lb-rest {
+  grid-template-columns: minmax(0, 1fr) auto;
+  color: var(--soft);
+}
+.lb-rest .tk-name i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+.lb-rest .lb-name > span {
+  color: var(--text);
+  font-weight: 480;
+}
+.lb-rest-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 2px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.lb-rest:hover .lb-rest-toggle,
+.lb-rest:focus-visible .lb-rest-toggle {
+  color: var(--ink);
+}
+.lb-rest[aria-expanded='true'] {
+  border-bottom: 1px solid #ffffff08;
+}
+.lb-table-empty .empty {
+  padding-block: 30px;
+}
+
+/* ---------- First load, not loaded, filtered out ---------- */
+.lb-first {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 460px;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.lb-first > b {
+  font-size: 16px;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.lb-first > .i {
+  color: var(--hint);
+  margin-bottom: 2px;
+}
+.lb-first > .mo-steps {
+  margin-top: 8px;
+}
+.lb-first > .btn {
+  margin-top: 6px;
+}
+.tk-total .lb-skel-total {
+  display: block;
+  width: 2.3em;
+  height: 0.8em;
+  margin-top: 0.16em;
+  border-radius: 9px;
+}
+.lb-skel-leader {
+  display: inline-block;
+  width: 128px;
+  vertical-align: middle;
+}
+.lb-skel-cell {
+  display: inline-block;
+  width: 34px;
+  vertical-align: middle;
+}
+.lb-skel-row {
+  pointer-events: none;
+}
+.lb-skel-row .tk-name i {
+  background: #262626;
+}
+.lb-skel-row .lb-name {
+  gap: 7px;
+}
+.lb-skel-row .lb-metric i {
+  max-width: 120px;
+}
+/* While the catalog is empty, the brush and the ring wait quietly. */
+.lb-loading .tk-range,
+.lb-void .tk-range {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.lb-loading .tk-band,
+.lb-void .tk-band {
+  visibility: hidden;
+}
+.lb-loading .tk-listhead {
+  opacity: 0.55;
+}
+.lb-void .tk-current,
+.lb-void .tk-listhead,
+.lb-void .tk-visual,
+.lb-void .tk-count,
+.lb-void .tk-find,
+.lb-void .tk-analysis .tk-sub .ib,
+.lb-filtered .tk-listhead,
+.lb-filtered .tk-visual {
+  visibility: hidden;
+}
+
+/* ---------- Sources dialog ---------- */
+.lb-error {
+  max-width: 520px;
+  font-size: 12.5px;
+}
+.lb-sources {
+  display: grid;
+  gap: 14px;
+}
+.lb-source {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+.lb-source b {
+  font-size: 14px;
+  font-weight: 540;
+}
+.lb-sources h3 {
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+.lb-log {
+  display: grid;
+  max-height: 260px;
+  overflow: auto;
+}
+.lb-log-row {
+  display: grid;
+  grid-template-columns: 130px 110px 1fr;
+  gap: 4px 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--faint);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.lb-log-row small {
+  grid-column: 1/-1;
+  color: var(--hint);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .leaderboard .tk-listhead,
+  .leaderboard .tk-row {
+    grid-template-columns: minmax(130px, 1.8fr) minmax(100px, 1.2fr) minmax(64px, 0.7fr) minmax(60px, 0.65fr) 24px;
+  }
+  .leaderboard .tk-row > :nth-child(2),
+  .leaderboard .tk-listhead > :nth-child(2) {
+    display: none;
+  }
+  .leaderboard .tk-row > :nth-child(3) {
+    display: grid;
+  }
+  .leaderboard .tk-listhead > :nth-child(3) {
+    display: inline-flex;
+  }
+  .leaderboard .tk-row.lb-rest > :nth-child(2) {
+    display: inline-flex;
+  }
+}
+@media (max-width: 760px) {
+  .leaderboard .tk-listhead,
+  .leaderboard .tk-row {
+    grid-template-columns: minmax(110px, 1.5fr) minmax(90px, 1fr) 54px 24px;
+  }
+  .leaderboard .tk-row > :nth-child(4),
+  .leaderboard .tk-listhead > :nth-child(4) {
+    display: none;
+  }
+}

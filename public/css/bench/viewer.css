@@ -1,0 +1,591 @@
+/* Bob's Bench: Result viewer. */
+/* ---------- Viewer ---------- */
+/* Full bleed: the window becomes the viewer, over a blurred backdrop. */
+.blanket.bb-viewer {
+  padding: 0;
+}
+.blanket.bb-viewer > .veil {
+  background: #0a0a0acc;
+  -webkit-backdrop-filter: blur(22px) saturate(0.8);
+  backdrop-filter: blur(22px) saturate(0.8);
+}
+.bb-viewer .modal {
+  width: 100% !important;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.bb-viewer-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 12px;
+  height: 58px;
+  flex: none;
+  background: var(--base);
+  border-bottom: 1px solid var(--line);
+}
+.bb-viewer-head .ib {
+  color: var(--soft);
+}
+.bb-viewer-head a.ib:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.bb-viewer-title {
+  min-width: 0;
+  padding: 0 8px;
+  line-height: 1.3;
+}
+.bb-viewer-title b {
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.bb-viewer-title > span {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.bb-nav {
+  gap: 1px;
+}
+.bb-devices .segment button {
+  font-size: 12.5px;
+  padding: 0 10px;
+}
+.bb-viewer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 372px);
+  min-height: 0;
+  flex: 1;
+}
+.bb-viewer-body.no-panel {
+  grid-template-columns: minmax(0, 1fr) 0;
+}
+.bb-viewer-body.no-panel .bb-side {
+  visibility: hidden;
+}
+
+/* ---------- The output on its stage ---------- */
+.bb-screen {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  background: #0b0b0b8c;
+}
+.bb-fit {
+  position: absolute;
+  inset: 22px 28px 46px;
+}
+.bb-frame {
+  position: absolute;
+  transform-origin: 0 0;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #ffffff1a,
+    0 18px 50px -12px #000c;
+}
+/* Device screens with their true corners; phones and tablets get a bezel.
+   Corners and bezel ease with the morph. */
+.bb-viewer .bb-frame {
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #ffffff1c,
+    0 0 0 0 #0c0c0c,
+    0 0 0 0 #ffffff00,
+    0 24px 60px -18px #000e;
+  transition:
+    border-radius calc(520ms * var(--pace)) var(--inout),
+    box-shadow calc(520ms * var(--pace)) var(--inout);
+}
+.bb-viewer .bb-frame[data-device='tablet'] {
+  border-radius: 24px;
+}
+.bb-viewer .bb-frame[data-device='phone'] {
+  border-radius: 44px;
+}
+.bb-viewer .bb-frame:is([data-device='tablet'], [data-device='phone']) {
+  box-shadow:
+    0 0 0 1px #ffffff24,
+    0 0 0 10px #0d0d0d,
+    0 0 0 11px #ffffff1f,
+    0 30px 70px -20px #000;
+}
+.bb-screen.media .bb-frame {
+  background: #111;
+}
+.bb-frame[data-kind='none'] {
+  background: #161616;
+}
+/* While the page loads: a quiet shimmer instead of a white flash. */
+.bb-frame.loading {
+  background: #161616;
+}
+.bb-frame.loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #161616 30%, #1f1f1f 50%, #161616 70%) 0 0 / 260% 100%;
+  animation: bb-shimmer calc(1500ms * var(--pace)) linear infinite;
+}
+.bb-iframe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: white;
+  transition: opacity var(--mid) var(--ease);
+}
+.bb-frame.loading .bb-iframe:not(.ready) {
+  opacity: 0;
+}
+.bb-iframe.bb-plain {
+  background: #f6f6f6;
+}
+.bb-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.bb-noframe {
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+  color: var(--hint);
+  font-size: 13px;
+}
+/* "1440 × 900 · 73 %" under the frame; it rides along with the morph. */
+.bb-size {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.bb-size b {
+  font-weight: 400;
+  color: var(--soft);
+}
+.bb-size i {
+  font-style: normal;
+  margin: 0 7px;
+}
+/* The picture that flies between a card and the frame. */
+.bb-fly {
+  position: fixed;
+  z-index: 101;
+  overflow: hidden;
+  pointer-events: none;
+  background: #1b1b1b;
+  box-shadow:
+    0 0 0 1px #ffffff1a,
+    0 24px 60px -20px #000d;
+}
+.bb-fly img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* ---------- Side panel ---------- */
+.bb-side {
+  --pad: clamp(18px, 1.8vw, 26px);
+  border-left: 1px solid var(--line);
+  background: #151515;
+  min-height: 0;
+}
+.bb-side .st-section {
+  gap: 12px;
+  padding: 20px var(--pad);
+}
+.bb-side h2 {
+  font-size: 14px;
+  font-weight: 555;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+/* The score leads: a big value over the full row of marks. */
+.bb-hero {
+  display: grid;
+  gap: 10px;
+  padding: 20px var(--pad) 18px;
+}
+.bb-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 29px;
+  margin-right: -6px;
+}
+.bb-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.bb-hero .bb-rating {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'value of .'
+    'marks marks marks';
+  align-items: baseline;
+  column-gap: 7px;
+  row-gap: 8px;
+}
+.bb-hero .bb-rating > .bb-rating-value {
+  grid-area: value;
+  display: inline-flex;
+  justify-content: flex-start;
+  height: 1.1em;
+  overflow: hidden;
+  font-size: 46px;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-align: left;
+  min-width: 0;
+}
+/* The odometer rolls digits inside a clipped line. */
+.bb-hero .bb-rating > .bb-rating-value > span {
+  display: block;
+  height: 1.1em;
+}
+.bb-hero .bb-rating[data-value=''] > .bb-rating-value {
+  color: var(--hint);
+  font-weight: 400;
+}
+.bb-hero .bb-rating > .bb-rating-of {
+  grid-area: of;
+  margin: 0;
+  font-size: 15px;
+  color: var(--hint);
+}
+.bb-hero .bb-rating > .ta-marks {
+  grid-area: marks;
+  max-width: none;
+  width: 100%;
+  height: 34px;
+}
+/* Time, cost, tokens and attempts in the Models KPI style. */
+.bb-facts {
+  display: grid;
+  gap: 8px;
+  padding: 0 var(--pad) 20px;
+}
+.bb-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+/* Each tile is a .bb-kpi: the value reads like every KPI in the app, and the
+   field under it takes over (same place, same size) while you type. */
+.bb-fact {
+  display: grid;
+  grid-template-areas: 'label' 'value' 'sub' 'error';
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px 12px;
+  background: #151515;
+  cursor: text;
+}
+.bb-fact > .bb-fact-label {
+  grid-area: label;
+  white-space: nowrap;
+}
+.bb-fact > .bb-fact-value,
+.bb-fact > .bb-edit {
+  grid-area: value;
+  height: 32px;
+}
+.bb-fact > .bb-fact-value {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  line-height: 32px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.bb-fact > .bb-edit {
+  font-size: 24px;
+  font-weight: 540;
+  letter-spacing: -0.04em;
+  color: transparent;
+  text-decoration: none;
+}
+.bb-fact > .bb-edit:focus {
+  color: var(--ink);
+}
+.bb-fact:has(> .bb-edit:focus) > .bb-fact-value {
+  visibility: hidden;
+}
+.bb-fact > .bb-edit::placeholder {
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.bb-fact > .bb-fact-sub {
+  grid-area: sub;
+}
+.bb-fact > .bb-fact-error {
+  grid-area: error;
+}
+@media (hover: hover) {
+  .bb-fact:hover > .bb-fact-value {
+    text-decoration: underline dotted #ffffff52;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+.bb-fact-sub {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--hint);
+}
+.bb-fact-sub .bb-edit {
+  height: 22px;
+  width: auto;
+  min-width: 2ch;
+  max-width: 100%;
+  field-sizing: content;
+  font-size: 12px;
+  color: var(--soft);
+  padding: 0 2px 0 5px;
+  margin-left: -5px;
+}
+.bb-fact-sub .bb-edit:placeholder-shown + span {
+  display: none;
+}
+.bb-fact-error {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.bb-public {
+  justify-content: flex-start;
+  gap: 7px;
+  height: 30px;
+  padding: 0 8px;
+  margin: 0 -8px;
+  max-width: calc(100% + 16px);
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.bb-public .i {
+  color: var(--hint);
+  flex: none;
+}
+.bb-facts + .st-section {
+  border-top: 1px solid var(--line);
+}
+.bb-details {
+  gap: 4px !important;
+}
+.bb-details h2 {
+  margin-bottom: 6px;
+}
+.bb-detail {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+.bb-detail .bb-label {
+  font-size: 12.5px;
+}
+.bb-link,
+.bb-value {
+  justify-content: flex-start;
+  height: 28px;
+  padding: 0 7px;
+  margin-left: -7px;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 0;
+  max-width: calc(100% + 7px);
+}
+.bb-link .i,
+.bb-value .i {
+  color: var(--hint);
+  flex: none;
+}
+/* Editable values: calm at rest; a dotted underline when you point at one. */
+.bb-edit {
+  height: 28px;
+  padding: 0 7px;
+  margin-left: -7px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  width: calc(100% + 7px);
+  background: none;
+  transition:
+    background var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+.bb-edit,
+.bb-edit::placeholder,
+.bb-u {
+  text-decoration: underline dotted transparent;
+  text-decoration-thickness: 1px;
+  /* Inputs clip anything below their line box, so the line sits close. */
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .bb-edit:hover,
+  .bb-edit:hover::placeholder,
+  :hover > .bb-u {
+    text-decoration-color: #ffffff4d;
+  }
+}
+:focus-visible > .bb-u {
+  text-decoration-color: #ffffff4d;
+}
+.bb-edit:hover {
+  background: var(--quiet);
+}
+.bb-edit:focus {
+  background: #0003;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  text-decoration-color: transparent;
+}
+.bb-edit::placeholder {
+  color: #6f6f6f;
+}
+.bb-static {
+  font-size: 13px;
+  color: var(--text);
+}
+.bb-warn {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  color: var(--soft);
+  line-height: 1.45;
+  padding: 8px 10px;
+  margin: 2px 0 4px;
+  border-radius: 8px;
+  background: #ffffff08;
+}
+.bb-warn .i {
+  margin-top: 2px;
+  color: var(--ink);
+  flex: none;
+}
+.bb-notes {
+  font-size: 13.5px;
+  min-height: 90px;
+}
+/* Files: the name loses its middle, the actions stay on the right. */
+.bb-files {
+  display: grid;
+  gap: 2px;
+}
+.bb-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 4px 7px 8px;
+  margin-inline: -8px -4px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.bb-file-row:hover {
+  background: var(--quiet);
+}
+.bb-file-row > .i {
+  color: var(--soft);
+  flex: none;
+}
+.bb-file-row.primary > .i {
+  color: var(--ink);
+}
+.bb-file-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.bb-fname {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+.bb-fname .a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.bb-fname .b {
+  flex: none;
+}
+.bb-file-row small {
+  color: var(--hint);
+  font-size: 11.5px;
+}
+.bb-file-row > .ib {
+  flex: none;
+}
+.bb-delete {
+  justify-content: flex-start;
+  margin-left: -9px;
+}
+.ib.starred .i-star {
+  fill: var(--ink);
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .bb-viewer-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .bb-side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    max-height: 42dvh;
+  }
+  .bb-viewer-body.no-panel .bb-side {
+    display: none;
+  }
+  .bb-devices,
+  .bb-viewer-head > .sep {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .bb-fit {
+    inset: 12px 12px 40px;
+  }
+  .bb-viewer-head [data-act='reload'],
+  .bb-viewer-head [data-act='download'] {
+    display: none;
+  }
+}

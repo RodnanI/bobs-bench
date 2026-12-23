@@ -1,0 +1,398 @@
+/* Bob's Bench: Shell: bar, rail, timer pill, spinner. */
+/* ---------- Shell ---------- */
+.rail-logo .ply-mark path {
+  stroke-dasharray: 50 50;
+}
+.bar-extras {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar-extras:empty {
+  display: none;
+}
+.bb-timer {
+  height: 30px;
+  gap: 7px;
+  padding: 0 9px 0 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--text);
+  background: #ffffff0a;
+  box-shadow: inset 0 0 0 1px var(--line);
+  max-width: 230px;
+  font-weight: 480;
+}
+.bb-timer .num {
+  color: var(--ink);
+  font-weight: 540;
+  letter-spacing: 0;
+}
+.bb-timer .clip {
+  max-width: 120px;
+  color: var(--soft);
+}
+.bb-timer .i-down {
+  color: var(--hint);
+}
+.bb-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+  animation: bb-pulse calc(1600ms * var(--pace)) var(--inout) infinite;
+}
+@keyframes bb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 #ffffff40;
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 0 4px #ffffff00;
+  }
+}
+@media (max-width: 1180px) {
+  .bb-timer .clip,
+  .bb-timer .i-down {
+    display: none;
+  }
+}
+.bb-drop {
+  position: fixed;
+  inset: 12px;
+  z-index: 90;
+  border-radius: 20px;
+  background: #121212e0;
+  backdrop-filter: blur(11px);
+  outline: 1.5px dashed #8a8a8a;
+  outline-offset: -6px;
+  pointer-events: none;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 13px;
+  animation: hint-in var(--mid) var(--ease);
+}
+.bb-drop b {
+  font-size: 22px;
+  font-weight: 545;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.bb-drop .i {
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.bb-fatal {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  color: var(--soft);
+  text-align: center;
+  padding: 24px;
+}
+.bb-fatal .ply-mark {
+  color: var(--ink);
+  margin-bottom: 26px;
+}
+.bb-fatal .ply-mark path {
+  stroke-dasharray: 50 50;
+  animation: weave calc(1100ms * var(--pace)) var(--ease) 1 both;
+}
+.bb-fatal .ply-mark path:nth-child(even) {
+  animation-delay: calc(70ms * var(--pace));
+}
+.bb-fatal h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.bb-fatal p {
+  max-width: 420px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.bb-fatal .btn {
+  margin-top: 24px;
+}
+.bb-fatal-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--hint);
+}
+.bb-spin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.6px solid currentColor;
+  border-left-color: transparent;
+  border-radius: 50%;
+  animation: bb-turn calc(900ms * var(--pace)) linear infinite;
+  flex: none;
+  vertical-align: -2px;
+}
+@keyframes bb-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bb-new,
+.bb-tag {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  vertical-align: 1px;
+  margin-left: 5px;
+  white-space: nowrap;
+}
+.bb-new {
+  background: var(--ink);
+  color: #151515;
+}
+.bb-tag {
+  background: #ffffff12;
+  color: var(--soft);
+}
+.bb-chip,
+.bb-chip-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  border-radius: var(--bb-pill-r);
+  color: var(--soft);
+  background: #ffffff09;
+  box-shadow: inset 0 0 0 1px var(--faint);
+  white-space: nowrap;
+}
+.bb-chip-static {
+  background: none;
+  box-shadow: none;
+  padding: 0 4px;
+}
+.bb-chip-static.warn {
+  color: #d7d7d7;
+}
+.bb-chip-static.hint {
+  color: var(--hint);
+}
+.bb-chip .i,
+.bb-chip-static .i {
+  color: var(--hint);
+}
+.bb-chip:hover {
+  color: var(--ink);
+}
+
+/* ---------- Surfaces: toasts, tooltips, keys, menus, dialogs, empty states ---------- */
+
+/* Toasts stack at the bottom centre. An icon slot says what happened; the
+   action is one compact button. A stack shares one width (the widest
+   toast's), so it reads as one column, not a ragged pile. */
+#toasts {
+  /* Centred by margins rather than left: 50%, so the stack may use the
+     window's full width before it wraps a line. */
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-inline: auto;
+  transform: none;
+  align-items: stretch;
+}
+.toast {
+  width: auto;
+  min-height: 44px;
+  max-width: min(680px, calc(100vw - 30px));
+  padding: 7px 16px;
+  gap: 10px;
+  border-radius: 12px;
+  border-color: #ffffff1f;
+  background: #242424;
+  line-height: 1.4;
+  box-shadow:
+    0 0 0 1px #0008,
+    0 18px 44px -12px #000c,
+    0 4px 12px #0005,
+    inset 0 1px 0 #ffffff08;
+}
+.toast:has(> .toast-icon) {
+  padding-left: 10px;
+}
+.toast:has(> .toast-act) {
+  padding-right: 7px;
+}
+.toast-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #ffffff10;
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+}
+.toast-msg {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+.toast .toast-act {
+  --btn: 28px;
+  --rx: 7px;
+  margin: 0 0 0 6px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink);
+  background: #ffffff12;
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+@media (hover: hover) {
+  .toast .toast-act:hover:not(:disabled) {
+    color: #fff;
+    background: #ffffff1f;
+  }
+}
+
+/* Tooltips: right after one was showing, the next one appears without the fade. */
+#tip {
+  gap: 10px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #2b2b2b;
+}
+#tip.warm {
+  animation: none;
+}
+#tip .shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: -3px;
+}
+
+/* Shortcuts read as key caps everywhere: tooltips, the palette and the shortcuts list. */
+.keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+kbd {
+  font-variant-numeric: tabular-nums;
+}
+.key-glue {
+  padding: 0 1px;
+  font-size: 12px;
+  color: var(--hint);
+}
+#tip kbd {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 4px;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: #cdcdcd;
+  background: #ffffff0f;
+  border-color: #ffffff1c;
+}
+.commands .results .keys kbd {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 5px;
+  font-size: 11.5px;
+  color: #b4b4b4;
+}
+.commands .results .current .keys kbd {
+  color: #e6e6e6;
+  border-color: #ffffff24;
+}
+
+/* Menus: item corners follow the panel's corners, icons brighten with the row. */
+.pop {
+  --rx: 8px;
+}
+.menu-label {
+  padding: 8px 10px 5px;
+}
+.menu hr,
+.pop hr {
+  margin: 5px 4px;
+}
+.pop .item:not(.active, :disabled):is(:hover, .current, :focus-visible) .i:not(.i-check) {
+  color: var(--text);
+}
+.item-slot {
+  width: 17px;
+  flex: none;
+}
+
+/* Dialogs sit over a softly blurred workspace. */
+.veil {
+  backdrop-filter: blur(2px);
+}
+.modal-head {
+  transition: box-shadow var(--fast) var(--ease);
+}
+.modal.scrolled > form > .modal-head {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+/* Empty states: an icon tile, a 15px title, a 13px line, one action. */
+.empty {
+  gap: 6px;
+  max-width: 420px;
+  padding: 40px 24px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.empty > b {
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.empty > div {
+  max-width: 340px;
+  text-wrap: pretty;
+}
+.empty > svg.i {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  color: var(--soft);
+  background: #ffffff06;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.empty > :is(button, .btn, .row) {
+  margin-top: 12px;
+}
+.commands .empty {
+  padding: 34px 24px;
+  min-height: 0;
+}
+.commands .empty b {
+  display: block;
+  margin-bottom: 4px;
+}

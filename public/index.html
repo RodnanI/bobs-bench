@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131313">
+<title>Bob's Bench</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/ply.css">
+<link rel="stylesheet" href="/css/bench/shell.css">
+<link rel="stylesheet" href="/css/bench/primitives.css">
+<link rel="stylesheet" href="/css/bench/pickers.css">
+<link rel="stylesheet" href="/css/bench/add.css">
+<link rel="stylesheet" href="/css/bench/cards.css">
+<link rel="stylesheet" href="/css/bench/viewer.css">
+<link rel="stylesheet" href="/css/bench/prompts.css">
+<link rel="stylesheet" href="/css/bench/settings.css">
+<link rel="stylesheet" href="/css/bench/overview.css">
+<link rel="stylesheet" href="/css/bench/results.css">
+<link rel="stylesheet" href="/css/bench/compare.css">
+<link rel="stylesheet" href="/css/bench/models.css">
+<link rel="stylesheet" href="/css/bench/leaderboard.css">
+<link rel="stylesheet" href="/css/bench/late.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<div id="shell">
+  <nav id="rail" aria-label="Workspaces"></nav>
+  <main id="app">
+    <div id="stage"></div>
+  </main>
+</div>
+<div id="overlays"></div>
+<div id="toasts" aria-live="polite" aria-relevant="additions"></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="dropzone" class="bb-drop center stack" hidden aria-hidden="true">
+  <svg class="bb-drop-edge" aria-hidden="true"><rect rx="14" ry="14"/></svg>
+  <svg class="i i-upload" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 15v3.5Q4 20 5.5 20h13q1.5 0 1.5-1.5V15"/></svg>
+  <b class="bb-drop-title">Drop to add a result</b>
+  <span class="bb-drop-sub">HTML, SVG, images or video</span>
+</div>
+<noscript><p style="padding:40px;font:15px system-ui;color:#ddd">Bob's Bench needs JavaScript.</p></noscript>
+</body>
+</html>

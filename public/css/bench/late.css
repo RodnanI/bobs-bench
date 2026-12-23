@@ -1,0 +1,41 @@
+/* Bob's Bench: Late overrides: anchors as buttons, stat tiles, palette grid. */
+/* Anchors styled as Ply buttons get the same box as <button>. */
+a.btn,
+a.ib {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  border-radius: var(--rx);
+  flex: none;
+  user-select: none;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+a.ib {
+  gap: 0;
+}
+a.btn > *,
+a.ib > * {
+  pointer-events: none;
+}
+a.ib[hidden],
+a.btn[hidden] {
+  display: none;
+}
+
+/* The workspace grid in the palette (Ply targets its own list id). */
+.cmd-grid #bench-choices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+@media (max-width: 615px) {
+  .cmd-grid #bench-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+}

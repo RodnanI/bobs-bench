@@ -1,0 +1,12 @@
+node_modules/
+data/
+data-demo/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+showcase/.cache/
+showcase/checks/
+_design-ref/
+showcase/bobs-bench-launch.mp4
